@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="arm_with_gripper">
+
+    <xacro:include filename="$(find bot_description)/xacro/arm.xacro" />
+    <xacro:include filename="$(find bot_description)/xacro/gripper.xacro" />
+    <xacro:include filename="$(find bot_description)/xacro/camera.xacro" />
+
+    <joint name="horizontal_arm_to_claw_support" type="fixed">
+        <parent link="horizontal_arm"/>
+        <child link="claw_support"/>
+        <origin xyz="0 0.82 0" rpy="0 0 0"/> 
+    </joint>
+
+    <joint name="arm_base_to_camera" type="fixed">
+        <parent link="base_link"/>
+        <child link="camera_link"/>
+        <origin xyz="0.5 0.1 1.0" rpy="0 0 0"/>
+    </joint>
+
+</robot>
